@@ -49,7 +49,7 @@ database_config = load_config("database_config.json")
 #aws_config = load_config("aws_config.json")
 
 # Google credentials are loaded by the Google authentication library.
-google_credentials_path = CONFIG_DIR / "google_credentials.json"
+google_credentials_path = CONFIG_DIR / "credentials.json"
 
 
 
@@ -248,7 +248,7 @@ def main():
 # google drive dataset extraction
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-CREDENTIALS_FILE = CONFIG_DIR / "google_credentials.json"
+CREDENTIALS_FILE = google_credentials_path
 DEFAULT_FOLDER_ID = "1-VuHw3Rl40UIm98bS988SdUOSpELzisW"
 SCOPES = [
     "https://www.googleapis.com/auth/drive.readonly",
@@ -343,6 +343,6 @@ def main_google_sheet():
 
 if __name__ == "__main__":
     main()
-    #main_google_sheet()
-    #extraction_postgres(database_config)
+    main_google_sheet()
+    extraction_postgres(database_config)
 

@@ -49,7 +49,7 @@ database_config = load_config("database_config.json")
 #aws_config = load_config("aws_config.json")
 
 # Google credentials are loaded by the Google authentication library.
-google_credentials_path = CONFIG_DIR / "google_credentials.json"
+google_credentials_path = CONFIG_DIR / "credentials.json"
 
 
 
@@ -244,11 +244,14 @@ def main():
         print(f"No objects found in s3://{BUCKET_NAME}/{args.prefix}")
 
 
+def run_s3_extraction():
+    download_objects(create_s3_client(), prefix="", output_dir=DEFAULT_OUTPUT_DIR)
+
 
 # google drive dataset extraction
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-CREDENTIALS_FILE = CONFIG_DIR / "google_credentials.json"
+CREDENTIALS_FILE = google_credentials_path
 DEFAULT_FOLDER_ID = "1-VuHw3Rl40UIm98bS988SdUOSpELzisW"
 SCOPES = [
     "https://www.googleapis.com/auth/drive.readonly",
@@ -338,11 +341,18 @@ def main_google_sheet():
     return dataframes
 
 
+def run_google_sheet_extraction():
+    main_google_sheet()
+
+
+def run_postgres_extraction():
+    extraction_postgres(load_config("database_config.json"))
+
 
 
 
 if __name__ == "__main__":
     main()
-    #main_google_sheet()
-    #extraction_postgres(database_config)
+    main_google_sheet()
+    extraction_postgres(database_config)
 

@@ -6,9 +6,11 @@ from pathlib import Path
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 RAW_DIR = PROJECT_DIR / "data" / "raw"
 CLEAN_DIR = PROJECT_DIR / "data" / "clean"
+S3_DOWNLOAD_DIR = Path(__file__).resolve().parent / "s3_downloads"
 
 
 def transform():
+    CLEAN_DIR.mkdir(parents=True, exist_ok=True)
     users_df = pd.read_csv(RAW_DIR / "users.csv")
 
     users_df['signup_at'] = pd.to_datetime(
@@ -77,9 +79,7 @@ def transform():
     )
 
     # s3 bucket data transformation
-    folder = Path(
-    r"C:\Users\izuch\Desktop\project\CDE_bootcamp\CDE_Capstone_project",
-    r"cde_capstone_project\data\raw\s3_downloads\cdebite\driver_gps_pings")
+    folder = S3_DOWNLOAD_DIR / "cdebite" / "driver_gps_pings"
 
     files = list(folder.rglob("*.parquet"))
     driver_gps = pd.concat(
@@ -87,10 +87,7 @@ def transform():
         ignore_index=True
     )
 
-    folder = Path(
-     r"C:\Users\izuch\Desktop\project\CDE_bootcamp\CDE_Capstone_project",
-     r"cde_capstone_project\data\raw\s3_downloads\cdebite\app_events"
-    )
+    folder = S3_DOWNLOAD_DIR / "cdebite" / "app_events"
 
     app_event_files = list(folder.rglob("*.parquet"))
     app_event = pd.concat(
@@ -109,7 +106,6 @@ def transform():
     
 
     # save clean dataset to to clean folder
-    CLEAN_DIR.mkdir(parents=True, exist_ok=True)
     courier_df.to_csv(CLEAN_DIR / "courier_df.csv", index=False)
     orders_df.to_csv(CLEAN_DIR / "orders_df.csv", index=False)
     payment_df.to_csv(CLEAN_DIR / "payment_df.csv", index=False)

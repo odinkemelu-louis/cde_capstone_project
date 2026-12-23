@@ -1,4 +1,38 @@
-.env
 credentials.json
 credentials_louis.json
 /config/
+
+# Environment variables
+.env
+.env.*
+
+# Allow example configuration
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Airflow
+logs/
+airflow.db/
+airflow.cfg
+
+# dbt
+target/
+dbt_packages/
+dbt_project/logs/
+
+# Google Cloud credentials
+*service-account*.json
+*credentials*.json
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

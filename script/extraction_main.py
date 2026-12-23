@@ -244,6 +244,9 @@ def main():
         print(f"No objects found in s3://{BUCKET_NAME}/{args.prefix}")
 
 
+def run_s3_extraction():
+    download_objects(create_s3_client(), prefix="", output_dir=DEFAULT_OUTPUT_DIR)
+
 
 # google drive dataset extraction
 
@@ -337,6 +340,13 @@ def main_google_sheet():
     print(f"Extraction completed: {len(dataframes)} spreadsheet(s) saved.")
     return dataframes
 
+
+def run_google_sheet_extraction():
+    main_google_sheet()
+
+
+def run_postgres_extraction():
+    extraction_postgres(load_config("database_config.json"))
 
 
 

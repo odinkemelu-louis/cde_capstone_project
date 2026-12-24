@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-airflow-image:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build Airflow image
+        run: docker build --tag cde-airflow:ci .
+
+      - name: Check Python syntax
+        run: >-
+          docker run --rm cde-airflow:ci
+          python -m compileall -q /opt/airflow/dags /opt/airflow/scripts

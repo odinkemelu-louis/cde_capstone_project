@@ -1,0 +1,8 @@
+pandas
+requests
+google-cloud-storage
+google-cloud-bigquery
+dbt-bigquery
+boto3
+psycopg2
+sqlalchemy

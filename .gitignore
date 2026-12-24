@@ -14,11 +14,17 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+env/
 
 # Airflow
 logs/
 airflow.db/
 airflow.cfg
+python/extracted_data/
+python/s3_downloads/
+script/extracted_data/
+script/s3_downloads/
+script/superbase/
 
 # dbt
 target/
@@ -36,3 +42,5 @@ dbt_project/logs/
 # OS
 .DS_Store
 Thumbs.db
+
+cde-bigquery-project.json
